@@ -1,0 +1,85 @@
+README
+О проекте
+
+Это API блог-платформа с моделями User, Post и Comment. Реализована аутентификация через JWT, CRUD операции, права доступа, пагинация и авто-документация (Swagger).
+Как запустить проект
+1. Запуск с помощью Docker
+Требования
+
+    Установлен Docker и Docker Compose
+
+    Docker daemon запущен
+
+Шаги
+
+    Склонируйте репозиторий:
+
+git clone <URL_репозитория>
+cd <папка_проекта>
+
+    Создайте .env файл, скопировав шаблон и настроив переменные (если есть):
+
+cp .env.example .env
+# Отредактируйте .env при необходимости
+
+    Соберите и запустите контейнеры:
+
+docker compose up --build
+
+    Откройте браузер и перейдите:
+
+    API: http://localhost:8000/api/v1/posts/
+
+    Документация Swagger: http://localhost:8000/api/docs/
+
+2. Запуск без Docker (локально)
+Требования
+
+    Python 3.10+
+
+    PostgreSQL (или можно поменять на SQLite для теста)
+
+    Виртуальное окружение (рекомендуется)
+
+Шаги
+
+    Клонируйте репозиторий:
+
+git clone <URL_репозитория>
+cd <папка_проекта>
+
+    Создайте и активируйте виртуальное окружение:
+
+python3 -m venv venv
+source venv/bin/activate  # Linux/macOS
+venv\Scripts\activate     # Windows
+
+    Установите зависимости:
+
+pip install -r requirements.txt
+
+    Создайте .env файл и заполните настройки базы данных и секретные ключи.
+
+    Выполните миграции:
+
+python manage.py migrate
+
+    Запустите сервер:
+
+python manage.py runserver
+
+    Откройте браузер и перейдите:
+
+    API: http://127.0.0.1:8000/api/v1/posts/
+
+    Документация Swagger: http://127.0.0.1:8000/api/docs/
+
+Полезные команды
+
+    Остановить Docker контейнеры:
+
+docker compose down
+
+    Создать суперпользователя:
+
+python manage.py createsuperuser
